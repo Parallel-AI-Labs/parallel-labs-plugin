@@ -1,0 +1,23 @@
+{
+  "name": "parallel-ai",
+  "version": "0.1.0",
+  "description": "Connect Claude to Parallel AI — AI employees, lead generation and enrichment, smart lists, email/SMS outreach sequences, marketing campaigns, content and SEO research, and more, all through one MCP connection.",
+  "author": {
+    "name": "Parallel AI",
+    "email": "dave@parallellabs.app",
+    "url": "https://parallellabs.app"
+  },
+  "homepage": "https://parallellabs.app",
+  "repository": "https://github.com/Parallel-AI-Labs/parallel-ai-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "sales",
+    "marketing",
+    "lead-generation",
+    "email-outreach",
+    "crm",
+    "ai-employees",
+    "seo"
+  ]
+}
