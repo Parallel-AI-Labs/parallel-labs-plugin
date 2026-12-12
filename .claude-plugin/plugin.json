@@ -1,7 +1,7 @@
 {
   "name": "parallel-ai",
   "version": "1.0.0",
-  "description": "Run Parallel AI from Claude: AI employees, lead search and enrichment, smart lists, email and SMS sequences, inbox, CRM, people and scheduled tasks.",
+  "description": "Run Parallel AI from Claude: AI employees, lead search and enrichment, smart lists, email inbox, CRM and people.",
   "author": {
     "name": "Parallel AI",
     "url": "https://parallellabs.app"
@@ -16,8 +16,7 @@
     "email-outreach",
     "crm",
     "ai-employees",
-    "smart-lists",
-    "sequences"
+    "smart-lists"
   ],
   "privacyPolicyUrl": "https://parallellabs.app/privacy"
 }
