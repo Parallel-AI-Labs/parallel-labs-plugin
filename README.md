@@ -3,22 +3,19 @@
 Connect Claude Code and Cowork to [Parallel AI](https://parallellabs.app) —
 an AI employee platform for sales and marketing teams.
 
-Once connected, Claude can work across your whole Parallel AI workspace:
+Once connected, Claude can work across your Parallel AI workspace with one
+tool per action:
 
-- **AI employees** — list your configured employees and chat with them
-- **Leads** — generate leads from firmographic/intent filters and enrich
-  contacts (emails, phones, ~75 fields)
-- **Smart lists** — create and manage contact lists, run table actions
-- **Sequences** — build and manage multi-step email/SMS outreach sequences
-- **Marketing campaigns** — one-shot email campaigns with open/click tracking
-- **Content & SEO** — content generation, keyword research, domain analysis
-- **Monitors** — keyword tracking across Reddit, Hacker News, LinkedIn, X, Quora
-- **Images & video** — AI image and video generation
-- **Documents & memories** — knowledge base and AI personalization
-- …plus your connected third-party apps (Gmail, Slack, and other integrations)
+- **AI employees**: list your employees and chat with them
+- **Leads**: search the people database by role and company, and enrich
+  contacts with emails and phone numbers
+- **Smart lists**: create and manage contact lists and run list actions
+- **Sequences**: build and manage multi-step email and SMS outreach
+- **Inbox and CRM**: read and answer messages, work with CRM records
+- **People, tags and scheduled tasks**
 
-The plugin bundles the Parallel AI remote MCP server and a skill that teaches
-Claude the platform's discovery workflow.
+The plugin bundles the Parallel AI remote MCP server and a skill that tells
+Claude how to use it safely.
 
 ## Installation
 
@@ -31,7 +28,7 @@ From the Claude plugin directory (Claude Code):
 Or add the MCP server directly:
 
 ```
-claude mcp add --transport http parallel-ai https://web.parallellabs.app/api/v0/mcp
+claude mcp add --transport http parallel-ai https://web.parallellabs.app/api/v0/mcp/tools
 ```
 
 ## Authentication
@@ -44,17 +41,19 @@ Don't have an account? Sign up at [parallellabs.app](https://parallellabs.app).
 
 ## How it works
 
-The MCP server exposes four meta-tools that cover the entire platform API:
+The server gives one tool per platform action, grouped by area (companies,
+employees, leads, lists, sequences, inbox, CRM, people, tags, scheduled tasks
+and platform guides). Each tool is marked read-only or as one that changes
+data.
 
-| Tool | Purpose |
-| --- | --- |
-| `platform_list_companies` | List the companies/workspaces you can access |
-| `platform_list_capabilities` | Browse or search available actions by category |
-| `platform_get_action_details` | Get the full parameter spec for an action |
-| `platform_execute_action` | Execute the action |
+**Claude.ai, Claude Desktop and Grok (grok.com):** add a custom connector with
+`https://web.parallellabs.app/api/v0/mcp/tools`.
 
-plus your connected app tools (Gmail, Slack, …) when you've linked them in
-the platform.
+## Network endpoints and credentials
+
+- MCP server: `https://web.parallellabs.app/api/v0/mcp/tools` (streamable HTTP).
+- Sign-in: OAuth with PKCE against `https://web.parallellabs.app`. The plugin
+  stores no credentials and asks for no API keys.
 
 ## Support
 

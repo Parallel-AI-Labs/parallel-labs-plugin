@@ -1,55 +1,39 @@
 ---
 name: parallel-ai
-description: How to work with the Parallel AI platform tools — discovering capabilities, executing actions, generating and enriching leads, running outreach sequences, and chatting with AI employees. Use whenever the user asks to do something in Parallel AI (leads, lists, sequences, campaigns, employees, content, SEO).
+description: How to work with the Parallel AI tools — picking the company, reading the platform guides before changes, and chaining leads, smart lists, sequences, inbox, CRM and AI employees. Use whenever the user asks to do something in Parallel AI.
 ---
 
 # Working with Parallel AI
 
-The Parallel AI MCP server exposes the entire platform API through four
-meta-tools plus any third-party app tools the user has connected (Gmail,
-Slack, etc.).
+The Parallel AI server gives one tool per platform action (for example
+`lists_getLists`, `leads_listFieldOptions`, `employees_chatEmployee`).
+Read-only tools are marked read-only; everything else changes data.
 
-## The core workflow
+## Before anything else
 
-Almost every task follows the same discovery pattern:
-
-1. **`platform_list_companies`** — call this first. Every other action needs a
-   `companyId`, and users may belong to several companies.
-2. **`platform_list_capabilities`** — browse or search the API surface. Filter
-   by `category` (Agents, Sequences, Lists, Leads, Documents, Employees,
-   Marketing Campaigns, SEO, Monitors, Images, Video, ...) or pass a free-text
-   `query`.
-3. **`platform_get_action_details`** — fetch the full parameter spec for an
-   `operationId` before executing it. Do not guess request bodies.
-4. **`platform_execute_action`** — execute the action with `operationId`,
-   `companyId`, and any `pathParams` / `queryParams` / `body`.
+1. **Find the company.** Call `companies_findCompanies`. Every other tool takes
+   a `companyId`, and a user may belong to several companies. Ask which one if
+   it isn't clear.
+2. **Read the guide before the first change.** Each write tool names the skill
+   to read in its description; read it with `skills_getSkill`. For work that
+   spans areas (leads into a list into a sequence), read `platform-map` first:
+   it gives every chain and its steps in order. `skills_listSkills` lists all
+   guides.
 
 ## Common tasks
 
-**Chat with an AI employee** ("ask Sarah about X"):
-list companies → `employees_listEmployeesApi` to find the employee id →
-`employees_chatEmployee` with `{"employeeId": ..., "message": ...}`.
+- **Chat with an AI employee** ("ask Sarah about X"): find the employee with
+  the employees tools, then `employees_chatEmployee`.
+- **Find leads:** start with `leads_listFieldOptions` to learn the filter
+  values. Never guess filter values. Lead searches and enrichment cost data
+  credits, so say what a run will cost before a large one.
+- **Smart lists:** read lists and rows before changing them; add rows or run
+  list actions after the user confirms.
+- **Sequences:** build steps as drafts. Starting a sequence sends real
+  messages, so only do it when the user says so.
 
-**Generate or enrich leads**: start with `leads_listFieldOptions`
-(`describe=true`) to learn the filter surface — never guess enum values.
-Use `leads_searchSegments` for premade intent segments, `leads_generateLeads`
-to fetch, `leads_enrichContact` for full contact details, and
-`leads_importLeadsToList` to save results into an existing smart list
-(create one first with `lists_saveList`). Lead calls cost data credits —
-check `totalAvailable` before importing.
+## Rules
 
-**Outreach**: sequences (email/SMS multi-step) live under the Sequences
-category; one-shot email blasts under Marketing Campaigns; smart lists of
-contacts under Lists.
-
-**Read the docs**: the Documentation category has browse/search/read tools
-for the platform's own documentation when you need deeper feature context.
-
-## Notes
-
-- Costs: some lead/SEO actions consume credits and report their cost in the
-  response. Mention costs to the user before large imports.
-- List/table endpoints are paginated — pass `page`/`pageSize` rather than
-  fetching everything.
-- If an action fails with a missing-connection error for a third-party tool,
-  the user needs to connect that app in the platform's Integrations settings.
+- Never send, start or schedule outreach without the user's clear go-ahead.
+- Never invent contact details.
+- When a tool returns an error, show the message rather than retrying blindly.

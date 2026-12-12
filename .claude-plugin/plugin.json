@@ -1,10 +1,9 @@
 {
   "name": "parallel-ai",
-  "version": "0.1.0",
-  "description": "Connect Claude to Parallel AI — AI employees, lead generation and enrichment, smart lists, email/SMS outreach sequences, marketing campaigns, content and SEO research, and more, all through one MCP connection.",
+  "version": "1.0.0",
+  "description": "Run Parallel AI from Claude: AI employees, lead search and enrichment, smart lists, email and SMS sequences, inbox, CRM, people and scheduled tasks, with one tool per action.",
   "author": {
     "name": "Parallel AI",
-    "email": "dave@parallellabs.app",
     "url": "https://parallellabs.app"
   },
   "homepage": "https://parallellabs.app",
@@ -13,11 +12,12 @@
   "keywords": [
     "mcp",
     "sales",
-    "marketing",
     "lead-generation",
     "email-outreach",
     "crm",
     "ai-employees",
-    "seo"
-  ]
+    "smart-lists",
+    "sequences"
+  ],
+  "privacyPolicyUrl": "https://parallellabs.app/privacy"
 }

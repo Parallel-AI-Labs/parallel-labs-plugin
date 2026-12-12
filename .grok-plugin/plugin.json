@@ -1,0 +1,23 @@
+{
+  "name": "parallel-ai",
+  "version": "1.0.0",
+  "description": "Run Parallel AI from Claude: AI employees, lead search and enrichment, smart lists, email and SMS sequences, inbox, CRM, people and scheduled tasks, with one tool per action.",
+  "author": {
+    "name": "Parallel AI",
+    "url": "https://parallellabs.app"
+  },
+  "homepage": "https://parallellabs.app",
+  "repository": "https://github.com/Parallel-AI-Labs/parallel-ai-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "sales",
+    "lead-generation",
+    "email-outreach",
+    "crm",
+    "ai-employees",
+    "smart-lists",
+    "sequences"
+  ],
+  "privacyPolicyUrl": "https://parallellabs.app/privacy"
+}
