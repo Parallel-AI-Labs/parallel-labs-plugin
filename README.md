@@ -3,8 +3,7 @@
 Connect Claude Code and Cowork to [Parallel AI](https://parallellabs.app) —
 an AI employee platform for sales and marketing teams.
 
-Once connected, Claude can work across your Parallel AI workspace with one
-tool per action:
+Once connected, Claude can work across your Parallel AI workspace:
 
 - **AI employees**: list your employees and chat with them
 - **Leads**: search the people database by role and company, and enrich
@@ -28,7 +27,7 @@ From the Claude plugin directory (Claude Code):
 Or add the MCP server directly:
 
 ```
-claude mcp add --transport http parallel-ai https://web.parallellabs.app/api/v0/mcp/tools
+claude mcp add --transport http parallel-ai https://web.parallellabs.app/api/v0/mcp
 ```
 
 ## Authentication
@@ -41,17 +40,23 @@ Don't have an account? Sign up at [parallellabs.app](https://parallellabs.app).
 
 ## How it works
 
-The server gives one tool per platform action, grouped by area (companies,
-employees, leads, lists, sequences, inbox, CRM, people, tags, scheduled tasks
-and platform guides). Each tool is marked read-only or as one that changes
-data.
+The server keeps its tool list small. Claude lists your companies
+(`platform_list_companies`), browses the available actions by area
+(`platform_list_capabilities`), reads an action's parameters
+(`platform_get_action_details`) and then runs it in your account
+(`platform_execute_action`). A second set of tools (`COMPOSIO_*`) reaches the
+other apps you've connected to Parallel AI.
+
+What the tools can do: read and change your Parallel AI data, send emails and
+SMS, publish content, delete records, buy domains and change who has access to
+a company. Claude asks before sending, publishing or deleting.
 
 **Claude.ai, Claude Desktop and Grok (grok.com):** add a custom connector with
-`https://web.parallellabs.app/api/v0/mcp/tools`.
+`https://web.parallellabs.app/api/v0/mcp`.
 
 ## Network endpoints and credentials
 
-- MCP server: `https://web.parallellabs.app/api/v0/mcp/tools` (streamable HTTP).
+- MCP server: `https://web.parallellabs.app/api/v0/mcp` (streamable HTTP).
 - Sign-in: OAuth with PKCE against `https://web.parallellabs.app`. The plugin
   stores no credentials and asks for no API keys.
 

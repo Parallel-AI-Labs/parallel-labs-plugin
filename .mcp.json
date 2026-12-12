@@ -2,7 +2,7 @@
   "mcpServers": {
     "parallel-ai": {
       "type": "http",
-      "url": "https://web.parallellabs.app/api/v0/mcp/tools"
+      "url": "https://web.parallellabs.app/api/v0/mcp"
     }
   }
 }
