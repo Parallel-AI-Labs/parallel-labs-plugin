@@ -1,4 +1,4 @@
-# Parallel AI plugin for Claude
+# Parallel Labs plugin for Claude
 
 Connect Claude Code and Cowork to [Parallel AI](https://parallellabs.app) —
 an AI employee platform for sales and marketing teams.
@@ -21,7 +21,7 @@ Claude how to use it safely.
 From the Claude plugin directory (Claude Code):
 
 ```
-/plugin install parallel-ai
+/plugin install parallel-labs
 ```
 
 Or add the MCP server directly:
@@ -33,7 +33,7 @@ claude mcp add --transport http parallel-ai https://web.parallellabs.app/api/v0/
 Gemini CLI:
 
 ```
-gemini extensions install https://github.com/Parallel-AI-Labs/parallel-ai-claude-plugin
+gemini extensions install https://github.com/Parallel-AI-Labs/parallel-labs-plugin
 ```
 
 ## Authentication

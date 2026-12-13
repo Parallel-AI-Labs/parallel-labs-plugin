@@ -1,13 +1,13 @@
 {
-  "name": "parallel-ai",
+  "name": "parallel-labs",
   "version": "1.0.0",
-  "description": "Run Parallel AI from Claude: AI employees, lead search and enrichment, smart lists, email inbox, CRM and people.",
+  "description": "Run your Parallel Labs workspace from Claude: AI employees, lead search and enrichment, smart lists, email inbox, CRM and people.",
   "author": {
-    "name": "Parallel AI",
+    "name": "Parallel Labs",
     "url": "https://parallellabs.app"
   },
   "homepage": "https://parallellabs.app",
-  "repository": "https://github.com/Parallel-AI-Labs/parallel-ai-claude-plugin",
+  "repository": "https://github.com/Parallel-AI-Labs/parallel-labs-plugin",
   "license": "MIT",
   "keywords": [
     "mcp",

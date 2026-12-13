@@ -1,13 +1,13 @@
 {
-  "name": "parallel-ai-claude-plugin",
-  "description": "Parallel AI's plugin for running sales and marketing work from Claude.",
+  "name": "parallel-labs-plugin",
+  "description": "Parallel Labs' plugin for running sales and marketing work from Claude.",
   "owner": {
-    "name": "Parallel AI",
+    "name": "Parallel Labs",
     "url": "https://parallellabs.app"
   },
   "plugins": [
     {
-      "name": "parallel-ai",
+      "name": "parallel-labs",
       "source": "./",
       "description": "AI employees, leads, smart lists, inbox and CRM."
     }
