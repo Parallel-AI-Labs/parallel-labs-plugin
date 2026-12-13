@@ -21,7 +21,7 @@ Claude how to use it safely.
 From the Claude plugin directory (Claude Code):
 
 ```
-/plugin install parallel-labs
+/plugin install parallel-labs --marketplace https://github.com/Parallel-AI-Labs/parallel-labs-plugin.git
 ```
 
 Or add the MCP server directly:
