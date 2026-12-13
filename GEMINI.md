@@ -1,0 +1,32 @@
+# Working with Parallel AI
+
+The Parallel AI server gives one tool per platform action (for example
+`lists_getLists`, `leads_listFieldOptions`, `employees_chatEmployee`).
+Read-only tools are marked read-only; everything else changes data.
+
+## Before anything else
+
+1. **Find the company.** Call `companies_findCompanies`. Every other tool takes
+   a `companyId`, and a user may belong to several companies. Ask which one if
+   it isn't clear.
+2. **Read the guide before a change that spans areas** (leads into a list, a
+   list into CRM): `skills_getSkill` with `platform-map` gives each chain and
+   its steps in order. `skills_listSkills` lists all guides.
+
+## Common tasks
+
+- **Chat with an AI employee** ("ask Sarah about X"): find the employee with
+  the employees tools, then `employees_chatEmployee`.
+- **Find leads:** start with `leads_listFieldOptions` to learn the filter
+  values. Never guess filter values. Lead searches and enrichment cost data
+  credits, so say what a run will cost before a large one.
+- **Smart lists:** read lists and rows before changing them; add or delete rows
+  after the user confirms.
+- **Inbox:** draft replies first. Sending an email is real, so only send when
+  the user says so.
+
+## Rules
+
+- Never send an email or delete data without the user's clear go-ahead.
+- Never invent contact details.
+- When a tool returns an error, show the message rather than retrying blindly.

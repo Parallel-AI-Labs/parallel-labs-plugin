@@ -1,0 +1,11 @@
+{
+  "name": "parallel-ai",
+  "version": "1.0.0",
+  "description": "Run Parallel AI from Gemini: AI employees, lead search and enrichment, smart lists, email inbox, CRM and people.",
+  "mcpServers": {
+    "parallel-ai": {
+      "httpUrl": "https://web.parallellabs.app/api/v0/mcp/tools"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

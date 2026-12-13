@@ -30,6 +30,12 @@ Or add the MCP server directly:
 claude mcp add --transport http parallel-ai https://web.parallellabs.app/api/v0/mcp/tools
 ```
 
+Gemini CLI:
+
+```
+gemini extensions install https://github.com/Parallel-AI-Labs/parallel-ai-claude-plugin
+```
+
 ## Authentication
 
 On first use, Claude opens a browser window to sign in to your Parallel AI
